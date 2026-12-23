@@ -24,6 +24,9 @@ class ResConfigSettings(models.TransientModel):
     @api.model
     def default_get(self, fields_list):
         res = super().default_get(fields_list)
+        if "documents_binary_max_size" in fields_list:
+            # Show the limit in use, so that saving the screen never stores 0.
+            res["documents_binary_max_size"] = self.env["dms.file"]._get_binary_max_size()
         if "legal_dms_structure_lang_id" not in fields_list:
             return res
         icp = self.env["ir.config_parameter"].sudo()
